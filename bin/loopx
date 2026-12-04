@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# loop with the command unquoted: loopx [--sleep=N] [--times=N] <command...>
+opts=()
+while [[ ${1:-} == --sleep=* || ${1:-} == --times=* ]]; do opts+=("$1"); shift; done
+[[ ${1:-} == --command ]] && shift
+# %q keeps each argument intact when loop evals the command
+exec loop "${opts[@]}" --command="$(printf '%q ' "$@")"

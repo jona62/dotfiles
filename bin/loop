@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Repeat a command: loop --sleep=<seconds> --times=<count> --command=<command>
+sleep_time=1
+times=1
+command=""
+
+# Parse arguments
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --sleep=*)
+            sleep_time="${1#*=}"
+            shift
+            ;;
+        --times=*)
+            times="${1#*=}"
+            shift
+            ;;
+        --command=*)
+            command="${1#*=}"
+            shift
+            ;;
+        *)
+            echo "Unknown option: $1"
+            echo "Usage: loop --sleep=<seconds> --times=<count> --command=<command>"
+            exit 1
+            ;;
+    esac
+done
+
+# Validate inputs
+if [[ -z "$command" ]]; then
+    echo "Error: --command is required"
+    echo "Usage: loop --sleep=<seconds> --times=<count> --command=<command>"
+    exit 1
+fi
+
+if ! [[ "$times" =~ ^[0-9]+$ ]] || [[ "$times" -le 0 ]]; then
+    echo "Error: --times must be a positive integer"
+    exit 1
+fi
+
+if ! [[ "$sleep_time" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
+    echo "Error: --sleep must be a number"
+    exit 1
+fi
+
+echo "Executing '$command' $times times with $sleep_time second intervals..."
+for ((i=1; i<=times; i++)); do
+    echo "[$i/$times] $(date '+%H:%M:%S'): $command"
+
+    eval "$command"
+
+    # Sleep between iterations (except after the last one)
+    if [[ $i -lt $times ]]; then
+        sleep "$sleep_time"
+    fi
+done
+
+echo "Loop completed!"

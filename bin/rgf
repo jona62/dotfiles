@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Search with ripgrep, preview each match with bat, and open the selected match in nvim at that line
+rg --line-number --with-filename --color=always "$@" |
+  fzf --ansi --delimiter : \
+    --preview 'bat --color=always --highlight-line {2} {1}' --preview-window '+{2}/2' \
+    --bind 'enter:become(nvim {1} +{2})'
