@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Fuzzy-pick an environment variable and print its value
+env | fzf | cut -d= -f2-

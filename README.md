@@ -1,63 +1,25 @@
 # dotfiles
 
-Personal tmux and zsh configuration with plugin setup notes
+tmux, zsh, fzf and Neovim configuration.
 
-## What it is
-
-Two config files for a terminal setup: a tmux config with vi keys, pane bindings, mouse support and TPM plugins, and an oh-my-zsh config with a plugin list and a few aliases.
-
-| File | Purpose |
+| Directory | Contents |
 | --- | --- |
-| `.tmux.conf` | tmux settings and TPM plugins (sensible, resurrect, continuum, yank, prefix-highlight, open, dracula) |
-| `.zshrc` | oh-my-zsh setup, plugin list and aliases |
+| `tmux/` | `.tmux.conf` (TPM plugins, Claude Code palette) and `tmux-panel.sh`, the command panel on `prefix *` |
+| `zsh/` | `.zshrc` for oh-my-zsh, with fzf, mise and zoxide |
+| `fzf/` | `.fzf.zsh`, the key bindings and completion loader |
+| `bin/` | `rgf`, `loop`, `loopx` and `fzf-env-vars`, linked into `~/.local/bin` |
+| `nvim/` | Neovim config based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim), using `vim.pack` |
 
-The clipboard bindings in `.tmux.conf` use `xclip`, so they work on Linux only.
-
-## Stack
-
-- tmux with TPM
-- zsh with oh-my-zsh
-- Neovim (kickstart.nvim, installed separately; no nvim config is kept in this repo)
-
-## Run it
-
-Link the config files into your home directory:
+## Install
 
 ```bash
-ln -s "$PWD/.tmux.conf" ~/.tmux.conf
-ln -s "$PWD/.zshrc" ~/.zshrc
+./install.sh
 ```
 
-Source the tmux config:
+This links each config into place, moving any existing file to `<name>.bak-<timestamp>`, and installs oh-my-zsh, fzf, TPM and the zsh plugins if they're missing. The configs also expect fd, ripgrep, bat, zoxide and mise on the `PATH`. Start tmux and press `prefix I` to install its plugins.
 
-```bash
-tmux source-file ~/.tmux.conf
-```
-
-Install the tmux plugin manager:
-
-```bash
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-```
-
-See the [TPM docs](https://github.com/tmux-plugins/tpm/blob/master/docs/managing_plugins_via_cmd_line.md) for installing plugins from the command line.
-
-Install the zsh plugins listed in `.zshrc`:
-
-```bash
-git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_CUSTOM/plugins/zsh-autosuggestions
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting
-git clone --depth 1 -- https://github.com/marlonrichert/zsh-autocomplete.git $ZSH_CUSTOM/plugins/zsh-autocomplete
-git clone https://github.com/zdharma-continuum/fast-syntax-highlighting.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/fast-syntax-highlighting
-git clone https://github.com/MichaelAquilina/zsh-you-should-use.git $ZSH_CUSTOM/plugins/you-should-use
-```
-
-Install kickstart.nvim (optional):
-
-```bash
-git clone https://github.com/nvim-lua/kickstart.nvim.git "${XDG_CONFIG_HOME:-$HOME/.config}"/nvim
-```
+Machine-specific settings go in `~/.zshrc.local` and `~/.tmux.local.conf`, which are sourced if they exist and stay out of this repo.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The Neovim config is derived from kickstart.nvim; see [nvim/LICENSE.md](nvim/LICENSE.md).
